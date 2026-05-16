@@ -75,7 +75,7 @@ raytiles consumes XYZ (slippy-map) tiles, which are produced in the [Web Mercato
 
 The width (and height) of one tile, in meters on the ground, at zoom $z$ and latitude $\varphi$ is:
 
-$$\text{tile\_size}(z, \varphi) = \frac{2\pi \cdot R \cdot \cos(\varphi)}{2^{z}}$$
+$$Tile_{size}(z, \varphi) = \frac{2\pi \cdot R \cdot \cos(\varphi)}{2^{z}}$$
 
 where:
 
