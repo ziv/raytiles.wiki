@@ -1,11 +1,11 @@
-# World Configuration
-
-# Streaming Configuration
+## World Configuration
 
 World topology / geometry parameters. Everything in this struct is
 effectively immutable once a `streamer` exists: changing any field
 requires rebuilding meshes, re-uploading textures, or re-anchoring the
 world. Set once at construction.
+
+### Anchor Point
 
 World-space anchor in tile coordinates at `base_zoom`. The streamer
 translates tile XY to world XZ relative to this anchor so the world
@@ -51,6 +51,8 @@ int anchor_z_tile = 207;
     /// thread/process are routed through raylib's `TraceLog`.
     bool use_logger = false;
 
-# Rendering Configuration
+## Streaming Configuration
 
-# Pool Configuration
+## Rendering Configuration
+
+## Pool Configuration
