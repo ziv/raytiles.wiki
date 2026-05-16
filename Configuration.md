@@ -2,16 +2,19 @@
 
 # Streaming Configuration
 
-    /// World topology / geometry parameters. Everything in this struct is
-    /// effectively immutable once a `streamer` exists: changing any field
-    /// requires rebuilding meshes, re-uploading textures, or re-anchoring the
-    /// world. Set once at construction.
+World topology / geometry parameters. Everything in this struct is
+effectively immutable once a `streamer` exists: changing any field
+requires rebuilding meshes, re-uploading textures, or re-anchoring the
+world. Set once at construction.
 
-    /// World-space anchor in tile coordinates at `base_zoom`. The streamer
-    /// translates tile XY to world XZ relative to this anchor so the world
-    /// origin is wherever you want it (e.g. your runway).
-    int anchor_x_tile = 306;
-    int anchor_z_tile = 207;
+World-space anchor in tile coordinates at `base_zoom`. The streamer
+translates tile XY to world XZ relative to this anchor so the world
+origin is wherever you want it (e.g. your runway).
+
+```c++
+int anchor_x_tile = 306;
+int anchor_z_tile = 207;
+```    
 
     /// Lowest level-of-detail zoom that will ever be loaded. Tiles outside the
     /// camera's near radius are kept at this zoom to bound the working set.
