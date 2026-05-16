@@ -4,7 +4,7 @@ Welcome to the raytiles wiki!
 
 - [Working with Mapbox](../Working-with-Mapbox)
 - [Configuration](../Configuration)
--
+
 
 ---
 
