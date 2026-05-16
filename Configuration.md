@@ -24,7 +24,7 @@ the values in the configuration as described above.
 - https://labs.mapbox.com/what-the-tile/
 - https://tools.geofabrik.de/calc/
 
-The format `(X,Y,Z)` you'll see in this services is translated to:
+The format `(X,Y,Z)` you'll see in those services is translated to:
 
 $zoom = Z, x=X, z=Y$
 
