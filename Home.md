@@ -1,4 +1,6 @@
 Welcome to the raytiles wiki!
 
-Content:
+# Content
+
 - [Working with Mapbox](../Working-with-Mapbox)
+- [Drafts and thinking loud](../Drafts)
