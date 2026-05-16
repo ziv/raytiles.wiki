@@ -325,9 +325,9 @@ std::string normals_cache_path   = "assets/normals/{}/{}/{}.png";
 URL templates for the three tile streams: satellite imagery (`texture_url`), heightmaps (`heightmap_url`), and surface normals (`normals_url`). The full request URL is built from `{zoom}/{x}/{z}` (plus any optional token in the template). Any provider that follows the XYZ (slippy-map) convention works, as long as the heightmap provider returns RGB-encoded heightmaps.
 
 ```c++
-std::string texture_url   = "https://example.com/texture/{}/{}/{}.png?token=...";
-std::string heightmap_url = "https://example.com/heightmap/{}/{}/{}.png?token=...";
-std::string normals_url   = "https://example.com/normals/{}/{}/{}.png?token=...";
+std::string texture_url   = "https://example.com/texture/{zoom}/{x}/{z}.png?token=...";
+std::string heightmap_url = "https://example.com/heightmap/{zoom}/{x}/{z}.png?token=...";
+std::string normals_url   = "https://example.com/normals/{zoom}/{x}/{z}.png?token=...";
 ```
 
 See [Working with Mapbox](./Working-with-Mapbox) for a concrete provider setup.
