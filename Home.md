@@ -4,6 +4,7 @@ Welcome to the raytiles wiki!
 
 ## Content
 
+- [Quick Start](./Quick-Start)
 - [Configuration](./Configuration)
 - [Working with Mapbox](./Working-with-Mapbox)
 
