@@ -24,7 +24,7 @@ To use Mapbox as the texture provider, set the `texture_url` field of `pool_conf
 Raytiles::pool_config pool_conf;
 
 // Mapbox API URL for satellite tiles
-const std::string url = "https://api.mapbox.com/v4/mapbox.satellite/{zoom}/{x}/{z}.pngraw";
+const std::string url = "https://api.mapbox.com/v4/mapbox.satellite/:zoom:/:x:/:z:.pngraw";
 
 // Your Mapbox access token
 const std::string token = "...";
