@@ -40,7 +40,52 @@ $$\text{Tile Width} = \frac{40075016 \cdot 0.55919}{512} \approx 43,769 \text{ m
 Now we have all the minimal information we need to configure the raytiles:
 
 ```c++
+#include "raylib.h"
 #include "raytiles/raytiles.h"
 
+int main() {
+    InitWindow(800, 600, "Raytiles Quick Start");
 
+    // seems like a lot of configuration, 
+    // but we will use the default values for most of them
+    raytiles::world_config w;
+    raytiles::streaming_config s;
+    raytiles::rendering_config r;
+    raytiles::pool_config p;
+    
+    // the only change we made is the anchor
+    // point and the tile size we calculated 
+    // in the previous steps
+    w.anchor_x_tile = 248;
+    w.anchor_z_tile = 160;
+    w.base_zoom_tile_size = 43769;
+   
+    // initialize the raytiles streamer
+    raytiles::streamer streamer(w, s, r, p);
+    
+    // app camera
+    Camera3D camera = { 0 };
+    camera.position = (Vector3){ 0.0f, 500.0f, 0.0f };       // at the origin
+    camera.target = (Vector3){ -1000.0f, 470.0f, -1000.0f }; // looking to south-east
+    camera.up = (Vector3){ 0.0f, 1.0, 0.0f };
+    camera.fovy = 60.0f;
+    camera.projection = CAMERA_PERSPECTIVE;
+
+    while (!WindowShouldClose()) {
+        // do your staff here, for example, update 
+        // the camera position based on user input
+        streamer.update(camera);
+        
+        BeginDrawing();
+            ClearBackground(RAYWHITE);
+            BeginMode3D(camera);
+                // render the tiles around 
+                // the camera in 3D mode
+                streamer.draw(camera);
+            EndMode3D
+        EndDrawing();
+    }
+
+    CloseWindow();
+    return 0;}
 ```
