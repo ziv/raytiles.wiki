@@ -65,11 +65,14 @@ int main() {
     
     // app camera
     Camera3D camera = { 0 };
-    camera.position = (Vector3){ 0.0f, 500.0f, 0.0f };       // at the origin
-    camera.target = (Vector3){ -1000.0f, 470.0f, -1000.0f }; // looking to south-east
     camera.up = (Vector3){ 0.0f, 1.0, 0.0f };
     camera.fovy = 60.0f;
     camera.projection = CAMERA_PERSPECTIVE;
+    
+    // cameta located at the origin, 500m above 
+    // the ground, looking to the south-east
+    camera.position = (Vector3){ 0.0f, 500.0f, 0.0f };       
+    camera.target = (Vector3){ -1000.0f, 470.0f, -1000.0f };
 
     while (!WindowShouldClose()) {
         // do your staff here, for example, update 
