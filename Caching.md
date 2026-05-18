@@ -12,6 +12,8 @@ manually by deleting the cache directory.
 For caching purposes, the downloader pool does not cancel in-flight requests, so even if a tile is no longer needed it
 will still be downloaded and cached. There is https://github.com/ziv/raytiles/issues/48.
 
+## Configuration
+
 Default caching path:
 
 ```c++
