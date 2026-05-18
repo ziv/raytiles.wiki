@@ -13,4 +13,5 @@ Welcome to the raytiles wiki!
 
 ---
 
+- [Under the Hood](./Under-the-Hood)
 - [Drafts](./Drafts)
