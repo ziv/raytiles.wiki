@@ -116,9 +116,3 @@ the following result:
 ![Quick Start Example](res/quick-start.png)
 
 For more realistic results, you'll have to configure the sky, lighting and shadows, which is covered in the [configuration](./Configuration) page.
-
-## Tile Selection Tools
-
-- https://labs.mapbox.com/what-the-tile/
-- https://tools.geofabrik.de/calc/#type=geofabrik_standard&grid=1
-
