@@ -107,6 +107,8 @@ int main() {
 }
 ```
 
+## Results
+
 After a few seconds of loading, you should see the following result:
 
 ![Quick Start Example](res/quick-start.png)
