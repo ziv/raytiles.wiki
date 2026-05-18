@@ -110,11 +110,12 @@ int main() {
 
 ## Results
 
-After a few seconds of loading, you should see the following result:
+After a few seconds of loading (consider your internet connection and the tile provider you are using), you should see
+the following result:
 
 ![Quick Start Example](res/quick-start.png)
 
-For more realistic results, [TBC]
+For more realistic results, you'll have to configure the sky, lighting and shadows, which is covered in the [configuration](./Configuration) page.
 
 ## Tile Selection Tools
 
