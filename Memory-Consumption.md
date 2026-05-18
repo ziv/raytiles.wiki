@@ -1,5 +1,7 @@
 Raytiles render only what we see, but always holds in memory all the surrounding tiles to support extreme camera maneuvers.
 
+## Memory Usage
+
 The default configuration is tuned for relatively low memory usage, with at most ~600 tiles resident at any given
 time in 800x600 resolution screen. Any change in configuration may affect memory usage, so it's worth understanding how the numbers break down.
 
