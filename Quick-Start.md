@@ -35,6 +35,8 @@ $$\text{Tile Width} = \frac{40075016 \cdot \cos(56^\circ)}{512}$$
 
 $$\text{Tile Width} = \frac{40075016 \cdot 0.55919}{512} \approx 43,769 \text{ meters}$$
 
+See [anchors](./Anchors) for a table of recommended `base_zoom_tile_size` values for different latitudes.
+
 ## Configuration
 
 Now we have all the minimal information we need to configure the raytiles, all the required steps are described in the
