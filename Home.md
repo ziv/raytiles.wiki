@@ -7,6 +7,7 @@ Welcome to the raytiles wiki!
 - [Quick Start](./Quick-Start)
 - [Working with Mapbox](./Working-with-Mapbox)
 - [Caching](./Caching)
+- [Memory Usage](./Memory-Usage)
 - [Configuration](./Configuration)
 
 
