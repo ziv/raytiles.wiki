@@ -77,7 +77,7 @@ int main() {
     camera.projection = CAMERA_PERSPECTIVE;
     
     // 5.
-    // cameta located at the origin, 500m above 
+    // camera located at the origin, 500m above 
     // the ground, looking to the south-east
     camera.position = (Vector3){ 0.0f, 500.0f, 0.0f };       
     camera.target = (Vector3){ -1000.0f, 470.0f, -1000.0f };
