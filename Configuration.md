@@ -96,21 +96,23 @@ Examples at zoom 9:
 
 > Note: this is also why changing `base_zoom` requires updating `base_zoom_tile_size` — the meters-per-tile term scales by $2^{\Delta z}$.
 
-### Skirt size
+### Skirt overlap
 
-Skirt geometry overlap factor (per side) used to hide cracks between neighboring tiles at different LODs. Expressed relative to a tile at `max_zoom`. Baked into generated meshes.
-
-```c++
-float skirt_size = 0.01f;
-```
-
-### Skirt drop
-
-Vertical drop, in meters, of the skirt geometry below each tile's edge. Larger values hide cracks more reliably but cost more fill rate. Baked into generated meshes.
+Per-zoom skirt overlap factors used to hide cracks between neighboring tiles at different LODs. The factor scales the geometric skirt baked into the tile mesh at that zoom — a value of `1.0` keeps the default overlap, larger values widen the skirt (more reliable crack-hiding, more fill rate), and `0.0` disables it for that zoom. Must cover every zoom in `[base_zoom, max_zoom]`; missing entries cause the streamer to throw at construction. Baked into generated meshes.
 
 ```c++
-Meters skirt_drop = 1000.0f;
+std::unordered_map<Zoom, float> skirt_overlap = {
+    {9,  1.0f},
+    {10, 1.0f},
+    {11, 1.0f},
+    {12, 1.0f},
+    {13, 1.0f},
+    {14, 1.0f},
+    {15, 1.0f},
+};
 ```
+
+> Note: the *vertical* drop of the skirt geometry is configured separately via [`rendering_config::skirt_drop`](#skirt-drop) — it's a shader uniform, not baked into the mesh.
 
 ### Mipmaps
 
@@ -232,6 +234,14 @@ Distance, in meters, at which fog reaches full coverage.
 Meters fog_end = 150000.0f;
 ```
 
+### Skirt drop
+
+Vertical drop, in meters, of the skirt geometry below each tile's edge. Larger values hide cracks more reliably between neighboring tiles at different LODs, but cost more fill rate. Applied as a shader uniform, so it can be tweaked at runtime. Set to `0.0f` to disable the vertical drop entirely.
+
+```c++
+Meters skirt_drop = 0.0f;
+```
+
 ### Fog color
 
 Fog color (RGBA, `0..1`). Match this to your sky color for a seamless horizon.
@@ -322,12 +332,19 @@ std::string normals_cache_path   = "assets/normals/{}/{}/{}.png";
 
 ### Provider URLs
 
-URL templates for the three tile streams: satellite imagery (`texture_url`), heightmaps (`heightmap_url`), and surface normals (`normals_url`). The full request URL is built from `{zoom}/{x}/{z}` (plus any optional token in the template). Any provider that follows the XYZ (slippy-map) convention works, as long as the heightmap provider returns RGB-encoded heightmaps.
+URL templates for the three tile streams: satellite imagery (`texture_url`), heightmaps (`heightmap_url`), and surface normals (`normals_url`). The placeholders `:zoom:`, `:x:`, and `:y:` are substituted with the tile coordinates at request time (plus any optional token baked into the template). Any provider that follows the XYZ (slippy-map) convention works, as long as the heightmap provider returns RGB-encoded heightmaps.
+
+The defaults point at public providers — Esri World Imagery for textures and AWS Terrain Tiles for heightmaps and normals — so an unconfigured `pool_config` already produces a working world:
 
 ```c++
-std::string texture_url   = "https://example.com/texture/{zoom}/{x}/{z}.png?token=...";
-std::string heightmap_url = "https://example.com/heightmap/{zoom}/{x}/{z}.png?token=...";
-std::string normals_url   = "https://example.com/normals/{zoom}/{x}/{z}.png?token=...";
+// the order zoom/y/x is not a mistake — that's how Esri encodes their URLs
+std::string texture_url   = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/:zoom:/:y:/:x:";
+std::string heightmap_url = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/:zoom:/:x:/:y:.png";
+std::string normals_url   = "https://s3.amazonaws.com/elevation-tiles-prod/normal/:zoom:/:x:/:y:.png";
 ```
+
+At compile time the defaults can be overridden via the `RAYTILES_TEXTURE_URL`, `RAYTILES_HEIGHTMAP_URL`, and `RAYTILES_NORMALS_URL` preprocessor macros.
+
+> Note: `pool_config` also exposes `texture_host` / `texture_url_path` (and the matching `heightmap_*` / `normals_*` pairs). You don't set these yourself — the pool splits each `*_url` into host and path at construction so the HTTP client can keep one connection per host alive. Set the `*_url` fields and leave the rest empty.
 
 See [Working with Mapbox](./Working-with-Mapbox) for a concrete provider setup.
