@@ -1,3 +1,5 @@
+Raytiles render only what we see, but always holds in memory all the surrounding tiles to support extreme camera maneuvers.
+
 The default configuration is tuned for relatively low memory usage, with at most ~600 tiles resident at any given
 time in 800x600 resolution screen. Any change in configuration may affect memory usage, so it's worth understanding how the numbers break down.
 
@@ -16,3 +18,13 @@ total memory usage would be approximately:
 
 - VRAM $853 \text{ KB} \times 600 = 511,800 \text{ KB} \approx \textbf{500 MB}$
 - RAM $256 \text{ KB} \times 600 = 153,600 \text{ KB} = \textbf{150 MB}$
+
+## Low Memory Usage
+
+The simplest way to reduce memory consumption is to reduce the accuracy. For example, reduce the maximum zoom level from 15 to 14, and adjusting the thresholds will reduce the tiles count. Any reduction in accuracy reduce the required tiles to build the scene.
+
+Another factor related to tiles count is limiting the horizon distance (how far we draw tiles).
+
+Find more in the [configuration](./Configuration) section.
+
+
