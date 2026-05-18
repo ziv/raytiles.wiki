@@ -8,6 +8,7 @@ Welcome to the raytiles wiki!
 - [Anchors](./Anchors)
 - [Providers](./Providers)
   - [Working with Mapbox](./Working-with-Mapbox)
+- [Handling Tiles Gaps](./Handling-Tiles-Gaps)
 - [Caching](./Caching)
 - [Memory Usage](./Memory-Usage)
 - [Configuration](./Configuration)
