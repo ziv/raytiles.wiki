@@ -37,16 +37,18 @@ Where:
 
 For your convenience, here a table of recommended `base_zoom_tile_size` values for different latitudes:
 
-| Latitude | Base Zoom Tile Size (meters) | Example Location          |
-|----------|------------------------------|---------------------------|
-| 0°       | 78,000                       | Quito / Equator           |
-| 10°      | 77,000                       | Caracas                   |
-| 20°      | 74,000                       | Mexico City / Honolulu    |
-| 30°      | 68,000                       | Cairo / Houston           |
-| 40°      | 60,000                       | Madrid / New York         |
-| 50°      | 50,000                       | London / Prague           |
-| 60°      | 39,000                       | Oslo / Saint Petersburg   |
-| 70°      | 27,000                       | Tromsø / Murmansk         |
-| 80°      | 14,000                       | Qaanaaq (Arctic)          |
+| Latitude | Base Zoom Tile Size (meters) | Example Location        |
+|----------|------------------------------|-------------------------|
+| 0°       | 78,000                       | Quito / Equator         |
+| 10°      | 77,000                       | Caracas                 |
+| 20°      | 74,000                       | Mexico City / Honolulu  |
+| 30°      | 68,000                       | Cairo / Houston         |
+| 40°      | 60,000                       | Madrid / New York       |
+| 50°      | 50,000                       | London / Prague         |
+| 60°      | 39,000                       | Oslo / Saint Petersburg |
+| 70°      | 27,000                       | Tromsø / Murmansk       |
+| 80°      | 14,000                       | Qaanaaq (Arctic)        |
+
+### Example
 
 Checkout the [quick start](./Quick-Start) for full working example.
