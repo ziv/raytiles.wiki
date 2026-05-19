@@ -13,8 +13,8 @@ Welcome to the raytiles wiki!
 - [Memory Usage](./Memory-Usage)
 - [Configuration](./Configuration)
 
-
 ---
 
+- [Development](./Development)
 - [Under the Hood](./Under-the-Hood)
 - [Drafts](./Drafts)
