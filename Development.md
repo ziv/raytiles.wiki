@@ -1,6 +1,13 @@
 ## Binding Build
 
+Pass the parameter to compile raylib as shared library:
+
 ```shell
-cmake -B build_bindings -DRAYTILES_BINDINGS_MODE=ON
-cmake --build build_bindings --config Release
+cmake -B cmake-build-binding -DRAYTILES_BINDINGS_MODE=ON
+```
+
+Build the target:
+
+```shell
+cmake --build cmake-build-binding --config Release
 ```
