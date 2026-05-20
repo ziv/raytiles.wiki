@@ -11,3 +11,14 @@ Build the target:
 ```shell
 cmake --build cmake-build-binding --config Release
 ```
+
+
+## Components
+
+```mermaid
+flowchart TB
+    A(["Request Resource"]) --> B{"In Flight?"}
+    B -- yes --> n1(["Future"])
+    B -- no --> D["Enqueue Resource Job"]
+    D --> n1
+```
