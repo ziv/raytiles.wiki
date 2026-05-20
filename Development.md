@@ -18,8 +18,9 @@ cmake --build cmake-build-binding --config Release
 ```mermaid
 ---
 config:
-  theme: neo
-  layout: fixed
+  theme: redux
+  layout: dagre
+  look: neo
 ---
 flowchart TB
     A(["Request Resource"]) --> B{"In Flight?"}
