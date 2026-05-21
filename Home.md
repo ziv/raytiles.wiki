@@ -15,6 +15,7 @@ Until first major version 1, each minor version can include breaking changes.
 - [Handling Tiles Gaps](./Handling-Tiles-Gaps)
 - [Caching](./Caching)
 - [Memory Usage](./Memory-Usage)
+- [Large World Shifting](./Large-World-Shifting)
 - [Configuration](./Configuration)
 
 ---
