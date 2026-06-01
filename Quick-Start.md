@@ -85,6 +85,18 @@ int main() {
     camera.position = (Vector3){0.0f, 5000.0f, 0.0f};
     camera.target = (Vector3){-1000.0f, 4700.0f, -1000.0f};
 
+    // loading loop
+    for (;;) {
+        streamer.update(camera, world_offset);
+        if (!streamer.is_loading()) break;
+
+        const auto loading = streamer.get_loading();
+        BeginDrawing();
+        ClearBackground(BLACK);
+        DrawText(TextFormat("Loading... %.1f%%", loading * 100.0f), 350, 350, 50, WHITE);
+        EndDrawing();
+    }
+    
     while (!WindowShouldClose()) {
         // 6.
         // do your staff here, for example, update

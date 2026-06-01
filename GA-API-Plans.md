@@ -60,9 +60,11 @@ sequenceDiagram
     Frame ->> Streamer: Update
     Streamer -->> Manager: Update tiles
     Manager -->> Streamer: Tiles
+    Frame ->> Streamer: Draw
     Streamer -->> Renderer: Render
 
 ```
+
 
 ## Streaming Wold Algorithm
 
