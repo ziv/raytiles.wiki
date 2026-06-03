@@ -85,7 +85,11 @@ int main() {
     camera.position = (Vector3){0.0f, 5000.0f, 0.0f};
     camera.target = (Vector3){-1000.0f, 4700.0f, -1000.0f};
 
-    // loading loop
+    // 6.
+    // You have to call "rlSetClipPlanes" to render to the horizon
+    rlSetClipPlanes(streaming.near_plane, streaming.far_plane);
+
+    // loading loop example
     for (;;) {
         streamer.update(camera, world_offset);
         if (!streamer.is_loading()) break;
@@ -98,7 +102,7 @@ int main() {
     }
     
     while (!WindowShouldClose()) {
-        // 6.
+        // 7.
         // do your staff here, for example, update
         // the camera position based on user input
         streamer.update(camera);
@@ -106,7 +110,7 @@ int main() {
         BeginDrawing();
         ClearBackground(RAYWHITE);
         BeginMode3D(camera);
-        // 7.
+        // 8.
         // render the tiles around
         // the camera in 3D mode
         streamer.draw(camera);
