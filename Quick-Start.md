@@ -97,7 +97,7 @@ int main() {
 After a few seconds of loading (consider your internet connection and the tile provider you are using), you should see
 the following result:
 
-![Quick Start Example](res/quick-start.png)
+<img width="798" height="596" alt="Screenshot 2026-06-04 at 13 33 23" src="https://github.com/user-attachments/assets/cc21bed4-34f9-4b36-a7ee-e03c65b9c37b" />
 
 For more realistic results, you'll have to configure the sky, lighting and shadows, which is covered in
 the [configuration](./Configuration) page.
